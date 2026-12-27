@@ -1,0 +1,36 @@
+// Run "node check.mjs" before every push. It fails if a card would look broken in the app.
+import {readFileSync} from 'node:fs';
+const bad = [];
+const need = (ok, where, what) => { if (!ok) bad.push(where + ': ' + what); };
+const text = (s) => typeof s === 'string' && s.trim().length > 0;
+const plain = (s) => String(s).replace(/\$[^$]+\$/g, 'xxxxx');
+const known = ['shorts','history','geography','geoit','ai','news','maths','music','movies','books','languages'];
+
+const {updated, topics, cards} = JSON.parse(readFileSync('cards.json', 'utf8'));
+need(/^\d{4}-\d\d-\d\d$/.test(updated), 'cards.json', 'updated must be a date like 2026-12-27');
+const ids = new Set();
+for (const c of cards) {
+  const w = c.id || JSON.stringify(c).slice(0, 40);
+  need(/^[a-z0-9-]{3,60}$/.test(c.id || ''), w, 'id: 3-60 small letters, digits and hyphens');
+  need(!ids.has(c.id), w, 'id is used twice'); ids.add(c.id);
+  need(known.includes(c.t) || text(topics?.[c.t]), w, 'unknown topic ' + c.t);
+  need(text(c.title) && plain(c.title).length <= 75, w, 'title: 1-75 characters');
+  need(Array.isArray(c.body) && c.body.length >= 1 && c.body.length <= 3 && c.body.every(text), w, 'body: 1-3 paragraphs');
+  need(plain((c.body || []).join(' ')).length <= 420, w, 'body is longer than 420 characters');
+  need(!!c.big !== !!c.math, w, 'needs either big or math');
+  if (c.big) { need(c.big.length <= 18, w, 'big: at most 18 characters'); need(text(c.note) && c.note.length <= 45, w, 'note: 1-45 characters'); }
+  need(!c.ground || ['ochre','wool','chalk'].includes(c.ground), w, 'ground: ochre, wool or chalk');
+  if (c.q) need(c.q.length === 3 && Number.isInteger(c.a) && c.a >= 0 && c.a <= 2 && text(c.why), w, 'a question needs 3 answers, a (0-2) and why');
+  if (['geoit','ai','news'].includes(c.t)) need(c.src && c.date, w, 'news-like cards need src and date');
+  if (c.src) need(text(c.src[0]) && /^https:\/\//.test(c.src[1] || ''), w, 'src: [name, https address]');
+  need(!/[\u2013\u2014\u00b7]/.test(JSON.stringify(c)), w, 'use a plain hyphen, no long dashes or middle dots');
+}
+const s = JSON.parse(readFileSync('shorts.json', 'utf8'));
+const seen = new Set();
+for (const [id, title, channel] of s.shorts) {
+  need(/^[A-Za-z0-9_-]{11}$/.test(id), 'short ' + id, 'not a video id');
+  need(!seen.has(id), 'short ' + id, 'is listed twice'); seen.add(id);
+  need(text(title) && s.channels.some((c) => c.name === channel), 'short ' + id, 'needs a title and a listed channel');
+}
+if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
+console.log(`ok: ${cards.length} cards, ${s.shorts.length} Shorts`);

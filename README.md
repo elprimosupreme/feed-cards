@@ -1,6 +1,6 @@
 # feed-cards
 
-Content for a personal feed app. The app reads `cards.json` and `shorts.json` from the `main` branch. This repository is public, so nothing personal goes in here.
+Content for a personal feed app. The app reads `cards.json`, `shorts.json` and `sports.json` from the `main` branch. This repository is public, so nothing personal goes in here.
 
 ## A card
 
@@ -8,10 +8,20 @@ Content for a personal feed app. The app reads `cards.json` and `shorts.json` fr
 {"id":"geo-example","t":"geoit","date":"2026-12-27","big":"7.2°","note":"short line under it","ground":"ochre","title":"A short claim, not a topic","body":["One or two short paragraphs.","<Not known yet:> what the source leaves open."],"src":["Source name","https://..."]}
 ```
 
-- `t`: `history`, `geography`, `geoit`, `ai`, `news`, `maths`, `music`, `movies`, `books`, `languages`. A new topic also needs a name in `topics`, for example `{"articles":"Articles"}`.
+- `t`: `history`, `geography`, `geoit`, `ai`, `news`, `maths`, `music`, `movies`, `books`, `languages`, `trends`. A new topic also needs a name in `topics`, for example `{"articles":"Articles"}`.
 - `big` is the large word or number on the coloured field. A maths card has `math` (LaTeX) instead, `"lang":"pl"` and is written in Polish.
 - `$...$` is maths, `<Lead-in:>` is bold. Nothing else is formatted.
 - A question: `"q":["a","b","c"],"a":1,"why":"..."`, where `a` counts from 0.
+
+- `kick` replaces the small line above the title, for example `Trends, memes`.
+
+## Trends
+
+A trend card explains something people are quoting online without showing the video: what it is, where it came from, why it's funny or matters, and whether it's new, at its peak or fading. No links to TikTok or Instagram. Nothing that mocks a private person.
+
+## Sports
+
+`sports.json` is a separate tab. Its cards use `football`, `basketball` or `mma` and always have `src` and `date`. News, funny moments and stories, not results: no scores in football and basketball. Rumours are called rumours. The app takes clips straight from each channel's own feed; `w` (1-3) is how often a channel comes up, and `clips` is only used when those feeds can't be read.
 
 ## Writing rules
 

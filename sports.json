@@ -1,0 +1,36 @@
+{
+"updated": "2026-12-29",
+"channels": [
+{"id": "UC14UlmYlSNiQCBe9Eookf_A", "name": "FC Barcelona", "t": "football", "w": 3},
+{"id": "UCK8rTVgp3-MebXkmeJcQb1Q", "name": "Borussia Dortmund", "t": "football", "w": 3},
+{"id": "UCTnCzHi0P6MH83er5OfZbzQ", "name": "SSC Napoli", "t": "football", "w": 3},
+{"id": "UCyGa1YEx9ST66rYrJTGIKOw", "name": "UEFA", "t": "football", "w": 2},
+{"id": "UCG5qGWdu8nIRZqJ_GgDwQ-w", "name": "Premier League", "t": "football", "w": 1},
+{"id": "UCWJ2lWNubArHWmf3FIHbfcQ", "name": "NBA", "t": "basketball", "w": 3},
+{"id": "UCvgfXK4nTYKudb0rFR6noLA", "name": "UFC", "t": "mma", "w": 3}
+],
+"clips": [
+["ImLEiuy1cRc", "Absolute chaos!", "UEFA"],
+["mpyd8ktERYA", "He got his handshake in the end!", "UEFA"],
+["Z0dIsKYXN14", "A snowy surprise for Charles De Ketelaere", "UEFA"],
+["PHP_z3xCjUs", "Rescued it!", "UEFA"],
+["INxKTvedeGo", "Mazraoui incredible goal line clearance!", "Premier League"],
+["eYYMy0m_ETA", "How has he denied this goal?", "Premier League"],
+["yfzoNKgt_6g", "Xabi Alonso is him!", "Premier League"],
+["lkXtdmOpZoY", "man what did Dan Ige do?", "UFC"],
+["I8Qin88I2wk", "Joe Rogan's reaction to this insane knockout", "UFC"],
+["84WOC_aeRDM", "the punch heard around the world", "UFC"],
+["O6wPiH8qCB8", "Biggest upset ever", "UFC"],
+["PNlX8HpCEIA", "all the homies love Paddy Pimblett", "UFC"]
+],
+"cards": [
+{"id": "fcb-yamal-back", "t": "football", "date": "2026-12-29", "kick": "Football, Barcelona", "big": "Yamal", "note": "back in team training", "title": "Yamal and Joan Garcia are training with the group again", "body": ["Both did Tuesday's whole session, Barcelona's first after the Christmas break and the yearly one that fans can watch.", "<Not known yet:> whether either starts the Catalan derby against Espanyol, the first match of 2027."], "src": ["Yahoo Sports", "https://sports.yahoo.com/soccer/articles/barcelona-stars-share-2027-ambitions-132500266.html"]},
+{"id": "nap-andre", "t": "football", "date": "2026-12-29", "kick": "Football, Napoli", "big": "André", "note": "expected in Naples for medical tests", "title": "Napoli's winter rebuild starts with a midfielder", "body": ["Italian papers say the deal for André is agreed. They don't agree on the fee: one says 11 million euros, another report says 13.", "<Only rumours so far:> Mastantuono, who belongs to Real Madrid and plays for Fiorentina, and Sebastiano Esposito. The club hasn't announced anything."], "src": ["Calcio Napoli 1926", "https://www.calcionapoli1926.it/rassegna/rassegna-stampa-napoli-29-dicembre-2026-ultime/"]},
+{"id": "bvb-schlotterbeck", "t": "football", "date": "2026-12-28", "kick": "Football, Dortmund", "big": "Schlotterbeck", "note": "extended his contract in April", "title": "Manchester United are said to want Dortmund's captain", "body": ["The Athletic reports interest for the winter window. The digest that passed it on doubts it happens: Dortmund are in a title race, United are near the bottom.", "United have also talked to Sebastian Kehl, Dortmund's old sporting director, says Sky Germany.", "<Not confirmed:> any offer, or a reply from either club."], "src": ["Fussball Digest", "https://ggfn.substack.com/p/fuball-digest-monday-28th-december"]},
+{"id": "nba-lebron-bronny", "t": "basketball", "date": "2026-12-29", "kick": "Basketball, NBA", "big": "James v James", "note": "a first in the NBA", "title": "LeBron tried to score on his own son and missed", "body": ["On Christmas, LeBron came back to Los Angeles with Philadelphia. Late in the game Bronny came on for the Lakers, and they became the first father and son to face each other in an NBA game.", "A few minutes later Bronny ended up guarding him. LeBron backed him down, spun, shot and missed."], "src": ["Sports Illustrated", "https://www.si.com/nba/winners-losers-from-the-nba-2026-christmas-day-slate"]},
+{"id": "nba-mickey-wemby", "t": "basketball", "date": "2026-12-29", "kick": "Basketball, NBA", "big": "Mickey", "note": "as played by Victor Wembanyama", "title": "The NBA turned Wembanyama into Mickey Mouse for a day", "body": ["Every Christmas the league shows one game twice: the normal broadcast, and a cartoon version called Dunk the Halls, where players become animated characters as they play.", "This was the third edition, and San Antonio's giant got the ears. His real game that day was one of the best of the holiday."], "src": ["Sports Illustrated", "https://www.si.com/nba/winners-losers-from-the-nba-2026-christmas-day-slate"]},
+{"id": "ufc-war-room", "t": "mma", "date": "2026-12-29", "kick": "MMA, UFC", "big": "Oops", "note": "the wall was in the shot", "title": "Dana White leaked his own fights by giving a tour", "body": ["He showed a podcast the room where fights are planned, and nobody blurred the boards. Fans read off Strickland v Imavov 2 and Masvidal v Perry for UFC 337.", "One of the leaked fights is now official: Fiziev v Ribovics, 27 February in Las Vegas.", "<Careful:> a name on that wall is a plan, not a signed fight."], "src": ["MMA Sucka", "https://mmasucka.com/news/ufc-feb-27-card-two-fights-reportedly-leaked/"]},
+{"id": "ufc-2027-start", "t": "mma", "date": "2026-12-29", "kick": "MMA, UFC", "big": "16 January", "note": "Rodriguez v Garcia, Dallas", "title": "The UFC is back in January, then runs eight weeks in a row", "body": ["The first card of 2027 is in Dallas, with Yair Rodriguez against Steve Garcia at the top.", "After that: UFC 336 in Toronto at the end of January, then Sydney, Cleveland, UFC 337 in Orlando on 20 February and Las Vegas on 27 February."], "src": ["Sports Illustrated", "https://www.si.com/fannation/mma/news/ufc-announces-banger-main-event-early-2027-ufc-fight-night-card"]},
+{"id": "ksw-125-warsaw", "t": "mma", "date": "2026-12-29", "kick": "MMA, KSW", "big": "23 January", "note": "KSW 125, ATM studio, Warsaw", "title": "KSW opens the year in Warsaw with two title fights", "body": ["Bartosz Leśko defends the light heavyweight belt for the first time, against Maciej Różański. It's a rematch: Leśko won their close first fight on points in March 2025.", "The event has a second title fight too: the women's bantamweight champion Sara Luzar-Smajić makes her first defence."], "src": ["WP SportoweFakty", "https://sportowefakty.wp.pl/mma/1285421/ogloszono-pierwsza-gale-ksw-w-2027-roku-hitowy-rewanz-w-walce-wieczoru"]}
+]
+}

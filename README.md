@@ -21,7 +21,7 @@ A trend card explains something people are quoting online without showing the vi
 
 ## Sports
 
-`sports.json` is a separate tab. Its cards use `football`, `basketball` or `mma` and always have `src` and `date`. News, funny moments and stories, not results: no scores in football and basketball. Rumours are called rumours. The app takes clips straight from each channel's own feed; `w` (1-3) is how often a channel comes up, and `clips` is only used when those feeds can't be read.
+`sports.json` fills the Sports tab and is also mixed into the main feed. Its cards use `football`, `basketball` or `mma` and always have `src` and `date`. News, funny moments and stories, not results: no scores in football and basketball. Rumours are called rumours. The app takes clips straight from each channel's own feed; `w` (1-3) is how often a channel comes up, and `clips` is only used when those feeds can't be read.
 
 ## Writing rules
 

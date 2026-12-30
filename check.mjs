@@ -40,5 +40,8 @@ need(/^\d{4}-\d\d-\d\d$/.test(sp.updated), 'sports.json', 'updated must be a dat
 for (const c of sp.cards) check(c, (t) => sports.includes(t));
 for (const c of sp.channels) need(/^UC[A-Za-z0-9_-]{22}$/.test(c.id) && text(c.name) && sports.includes(c.t) && c.w >= 1 && c.w <= 3, 'channel ' + c.name, 'needs id, name, t and w (1-3)');
 for (const [id, title, channel] of sp.clips) need(/^[A-Za-z0-9_-]{11}$/.test(id) && text(title) && sp.channels.some((c) => c.name === channel), 'clip ' + id, 'needs a title and a listed channel');
+const bites = JSON.parse(readFileSync('bites.json', 'utf8'));
+need(/^\d{4}-\d\d-\d\d$/.test(bites.updated), 'bites.json', 'updated must be a date');
+for (const c of bites.cards) check(c, (t) => known.includes(t));
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
-console.log(`ok: ${cards.length} cards, ${s.shorts.length} Shorts, ${sp.cards.length} sports cards`);
+console.log(`ok: ${cards.length} cards, ${s.shorts.length} Shorts, ${sp.cards.length} sports cards, ${bites.cards.length} bites`);

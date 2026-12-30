@@ -2,6 +2,8 @@
 
 Content for a personal feed app. The app reads `cards.json`, `shorts.json` and `sports.json` from the `main` branch. This repository is public, so nothing personal goes in here.
 
+`bites.json` is a fixed stock of evergreen cards in the same format as `cards.json`. It has no size limit and the daily update leaves it alone.
+
 ## A card
 
 ```json

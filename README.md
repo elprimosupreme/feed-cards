@@ -4,6 +4,12 @@ Content for a personal feed app. The app reads `cards.json`, `shorts.json` and `
 
 `bites.json` is a fixed stock of evergreen cards in the same format as `cards.json`. It has no size limit and the daily update leaves it alone.
 
+`culture.json` fills the Culture tab, in the same format: `movies`, `books`, `music`, `art` and `lyrics`. Every card has `src` and `date`.
+
+- Films, books and music here are recommendations: why to watch, read or listen, without spoilers. A film can have `"clip":["YouTube id","title"]`, its official trailer.
+- `art` needs `"pic":"Title of its English Wikipedia page"`. The app shows that page's picture, so use only works old enough to be free of copyright.
+- `lyrics` translates a title or a phrase of a few words, then explains the words and the song. Never whole lines or verses: lyrics are protected.
+
 ## A card
 
 ```json

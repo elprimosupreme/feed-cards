@@ -4,7 +4,7 @@ const bad = [];
 const need = (ok, where, what) => { if (!ok) bad.push(where + ': ' + what); };
 const text = (s) => typeof s === 'string' && s.trim().length > 0;
 const plain = (s) => String(s).replace(/\$[^$]+\$/g, 'xxxxx');
-const known = ['shorts','history','geography','geoit','ai','news','maths','music','movies','books','languages','trends'];
+const known = ['shorts','history','geography','geoit','ai','news','maths','music','movies','books','languages','trends','art','lyrics'];
 const sports = ['football','basketball','mma'];
 
 const {updated, topics, cards} = JSON.parse(readFileSync('cards.json', 'utf8'));
@@ -43,5 +43,15 @@ for (const [id, title, channel] of sp.clips) need(/^[A-Za-z0-9_-]{11}$/.test(id)
 const bites = JSON.parse(readFileSync('bites.json', 'utf8'));
 need(/^\d{4}-\d\d-\d\d$/.test(bites.updated), 'bites.json', 'updated must be a date');
 for (const c of bites.cards) check(c, (t) => known.includes(t));
+const culture = JSON.parse(readFileSync('culture.json', 'utf8'));
+need(/^\d{4}-\d\d-\d\d$/.test(culture.updated), 'culture.json', 'updated must be a date');
+for (const c of culture.cards) {
+  check(c, (t) => ['movies','books','music','art','lyrics'].includes(t));
+  need(c.src && c.date, c.id, 'culture cards need src and date');
+  need(c.t !== 'art' || text(c.pic), c.id, 'an art card needs pic, the title of its English Wikipedia page');
+  need(!c.clip || (/^[A-Za-z0-9_-]{11}$/.test(c.clip[0]) && text(c.clip[1])), c.id, 'clip: [YouTube id, title]');
+  // Songs are protected. A card quotes a title or a phrase of a few words, never a line or a verse.
+  if (c.t === 'lyrics') need(c.big.split(/\s+/).length <= 6 && c.note.split(/\s+/).length <= 8, c.id, 'quote only a short phrase');
+}
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
-console.log(`ok: ${cards.length} cards, ${s.shorts.length} Shorts, ${sp.cards.length} sports cards, ${bites.cards.length} bites`);
+console.log(`ok: ${cards.length} cards, ${s.shorts.length} Shorts, ${sp.cards.length} sports cards, ${bites.cards.length} bites, ${culture.cards.length} culture cards`);
